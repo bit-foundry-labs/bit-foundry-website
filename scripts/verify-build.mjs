@@ -19,5 +19,5 @@ for (const page of files.filter((file) => file.endsWith("index.html") && file !=
     throw new Error(`Page omitted the design bridge: ${page}`);
   }
 }
-for (const file of ["dist/aporia/index.html", "dist/aporia/aporia.css", "dist/aporia/aporia.js", "dist/aporia/hypothesis.js", "dist/aporia/crossroads.js", "dist/aporia/question-tree.js", "dist/aporia/studio.js", "dist/aporia/explore/index.html", "dist/aporia/explore/cosmos.css", "dist/aporia/explore/cosmos.js"]) if (!existsSync(file)) throw new Error(`Missing Aporia asset: ${file}`);
+for (const file of ["dist/aporia/index.html", "dist/aporia/aporia.css", "dist/aporia/aporia.js", "dist/aporia/hypothesis.js", "dist/aporia/crossroads.js", "dist/aporia/question-tree.js", "dist/aporia/studio.js", "dist/aporia/explore/index.html", "dist/aporia/explore/cosmos.css", "dist/aporia/explore/cosmos.js", "dist/aporia/explore/literature.js"]) if (!existsSync(file)) throw new Error(`Missing Aporia asset: ${file}`);
 console.log(`Verified ${files.length} essential homepage, lessons, labs, game and asset files.`);
