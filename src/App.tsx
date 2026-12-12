@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DecodeText, LetterRoll } from "./components/KineticText";
+import { ResearchCommons } from "./components/ResearchCommons";
 import { ComputerXRay } from "./components/ComputerXRay";
 import { MoltenCircuit } from "./components/MoltenCircuit";
 import { getForgeMotion } from "./lib/forge-motion.mjs";
@@ -272,6 +273,7 @@ export default function App() {
             ["Home", "#top"],
             ["About", "#about"],
             ["Philosophy", "#philosophy"],
+            ["Research & Commons", "#research"],
             ["Labs", "/labs/"],
             ["Networking", "/learn/networking/"],
             ["Fortran", "/learn/fortran/"],
@@ -355,6 +357,8 @@ export default function App() {
           </dl>
           <p className="philosophy-note">These are commitments guiding our future work, not claims of environmental performance or existing community partnerships.</p>
         </section>
+
+        <ResearchCommons />
 
         <section className="artifact-scroll" data-scroll-scene>
           <div className="artifact-sticky artifact-sticky--xray">
@@ -529,6 +533,11 @@ export default function App() {
             <h2>Studio</h2>
             <a href="#about">About Bit Foundry</a>
             <a href="#philosophy">Our philosophy</a>
+            <a href="#research">Research agenda</a>
+            <a href="#charter">Engineering charter</a>
+            <a href="#commons">The Commons</a>
+            <a href="#ecology">Computing ecology</a>
+            <a href="#journal">Field journal</a>
             <a href="https://github.com/bit-foundry-labs" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
           </section>
         </nav>

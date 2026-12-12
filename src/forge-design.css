@@ -814,3 +814,24 @@ footer {
 .philosophy-principles dd { margin:0; color:#d3dce4; font:400 17px/1.7 var(--sans); max-width:65ch; }
 .philosophy-note { border-top:1px solid #48515b; padding-top:20px; color:#aeb8c2; font:400 14px/1.6 var(--sans); margin:0; }
 @media(max-width:760px) { .philosophy-principles { grid-template-columns:1fr; } }
+
+.research-commons { background:#101419;color:#f2f5f8; }
+.research-commons section { padding:clamp(48px,7vw,96px) clamp(24px,8vw,120px); border-top:1px solid #48515b;scroll-margin-top:80px; }
+.research-commons h2 { font:500 clamp(30px,5vw,60px)/1.12 var(--display);margin:0 0 24px; }
+.research-commons h3 { font:500 24px/1.3 var(--display);color:#ffad79;margin:28px 0 12px; }
+.research-commons p,.research-commons dd { font:400 17px/1.7 var(--sans);color:#d3dce4;max-width:72ch; }
+.research-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin:32px 0; }
+.research-grid > div { border-top:1px solid #48515b;padding-top:18px; }
+.research-grid dt { font:500 23px/1.3 var(--display);color:#ffad79;margin-bottom:10px; }
+.research-grid dd { margin:0; }
+.research-commons small { display:block;color:#aeb8c2;font:400 14px/1.6 var(--sans);margin-top:12px; }
+.research-links { list-style:disc;padding-left:24px;line-height:2; }
+.research-links a { color:#ffad79;text-decoration:underline;text-underline-offset:4px; }
+.ecology-experiment { max-width:780px;border:1px solid #48515b;padding:clamp(18px,4vw,36px);margin:28px 0;display:grid;gap:24px; }
+.ecology-experiment label { display:grid;gap:12px;font:500 16px/1.5 var(--sans); }
+.ecology-experiment input { width:100%;accent-color:#ff963e;min-height:32px; }
+.ecology-experiment select { color:#f2f5f8;background:#222830;border:1px solid #aeb8c2;padding:12px;max-width:100%; }
+.ecology-results { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid #48515b;padding-top:20px; }
+.ecology-results strong { display:block;font:500 clamp(24px,4vw,42px)/1.2 var(--display);color:#ffad79;overflow-wrap:anywhere; }
+.research-commons :is(a,input,select):focus-visible { outline:2px solid #ffad79;outline-offset:4px; }
+@media(max-width:760px){.research-grid,.ecology-results{grid-template-columns:1fr;}}
