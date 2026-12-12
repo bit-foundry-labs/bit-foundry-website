@@ -802,3 +802,15 @@ footer {
 
 .hero-copy .hero-labs-link { margin-top: 24px; }
 .arrow { flex: 0 0 20px; display: inline-block; vertical-align: middle; }
+
+/* Philosophy: a static editorial chapter, without additional media or runtime work. */
+.philosophy-section { background:#101419; color:#f2f5f8; padding:clamp(64px,10vw,144px) clamp(24px,8vw,120px); scroll-margin-top:80px; border-top:1px solid #50362d; }
+.philosophy-heading { max-width:850px; margin-bottom:clamp(36px,6vw,80px); }
+.philosophy-heading h2 { font:500 clamp(36px,6vw,80px)/1.08 var(--display); letter-spacing:-.035em; margin:0 0 24px; }
+.philosophy-heading p { max-width:65ch; font:400 clamp(17px,2vw,22px)/1.65 var(--sans); color:#c4cdd7; margin:0; }
+.philosophy-principles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(24px,5vw,80px); margin:0; }
+.philosophy-principles > div { border-top:1px solid #48515b; padding:24px 0 32px; min-width:0; }
+.philosophy-principles dt { color:#ffad79; font:500 clamp(20px,2.4vw,28px)/1.3 var(--display); margin:0 0 12px; }
+.philosophy-principles dd { margin:0; color:#d3dce4; font:400 17px/1.7 var(--sans); max-width:65ch; }
+.philosophy-note { border-top:1px solid #48515b; padding-top:20px; color:#aeb8c2; font:400 14px/1.6 var(--sans); margin:0; }
+@media(max-width:760px) { .philosophy-principles { grid-template-columns:1fr; } }
