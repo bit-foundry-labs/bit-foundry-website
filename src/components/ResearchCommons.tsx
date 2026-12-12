@@ -3,7 +3,7 @@ import { useState } from "react";
 const research = [
   ["Trustworthy intelligence", "How can autonomous systems remain accountable and predictable?", "Embers and ForgeLoop: existing project directions."],
   ["Ecology of computation", "How can we reduce energy, water and material costs without sacrificing useful outcomes?", "Proposed research direction."],
-  ["Frontiers of knowledge", "How can we map unresolved questions and connect evidence across disciplines?", "The Unsolved Atlas: proposed research platform."],
+  ["Frontiers of knowledge", "How can we map unresolved questions and connect evidence across disciplines?", "Aporia: early research platform."],
   ["Human cognitive development", "How can AI strengthen independent reasoning rather than create dependency?", "Interactive learning: existing work."],
   ["Wisdom across generations", "How can technology support community-led preservation of living knowledge?", "Native Voices: proposed initiative; no community partnership claimed."],
 ];

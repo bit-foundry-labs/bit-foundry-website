@@ -274,6 +274,7 @@ export default function App() {
             ["About", "#about"],
             ["Philosophy", "#philosophy"],
             ["Research & Commons", "#research"],
+            ["Aporia", "/aporia/"],
             ["Labs", "/labs/"],
             ["Networking", "/learn/networking/"],
             ["Fortran", "/learn/fortran/"],
@@ -348,7 +349,7 @@ export default function App() {
             <p>Technological progress matters when it improves our ability to live well together. We want to build tools that deepen understanding, protect human agency and respect the living world.</p>
           </header>
           <dl className="philosophy-principles">
-            <div><dt>Scientific inquiry</dt><dd>Follow evidence, question assumptions and remain willing to revise what we believe. The Unsolved Atlas is a proposed initiative to explore open research questions and connect knowledge across disciplines.</dd></div>
+            <div><dt>Scientific inquiry</dt><dd>Follow evidence, question assumptions and remain willing to revise what we believe. Aporia is an emerging initiative to explore open research questions and connect knowledge across disciplines.</dd></div>
             <div><dt>Indigenous knowledge</dt><dd>Respect distinct, living knowledge traditions and their cultural context. Support preservation only with community consent, attribution, control over access and reciprocal benefit.</dd></div>
             <div><dt>Mindfulness and compassion</dt><dd>Make room for meditation, reflection and attentive living. Practice humility, empathy, non-harm and responsibility toward others in the choices we make and the systems we design.</dd></div>
             <div><dt>Human agency</dt><dd>Use artificial intelligence to support learning, creativity and independent judgment. Protect privacy, make uncertainty visible and keep consequential decisions accountable to people.</dd></div>
@@ -534,6 +535,7 @@ export default function App() {
             <a href="#about">About Bit Foundry</a>
             <a href="#philosophy">Our philosophy</a>
             <a href="#research">Research agenda</a>
+            <a href="/aporia/">Aporia</a>
             <a href="#charter">Engineering charter</a>
             <a href="#commons">The Commons</a>
             <a href="#ecology">Computing ecology</a>

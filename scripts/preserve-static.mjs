@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
  * except for adding a shared stylesheet after each page's original styles.
  */
 export const preserveLegacySite = (root, output) => {
-  const directories = ["assets", "disks", "forgeloop", "labs", "learn", "styles"];
+  const directories = ["aporia", "assets", "disks", "forgeloop", "labs", "learn", "styles"];
   const files = ["styles.css", "learn.js", "script.js"];
   mkdirSync(output, { recursive: true });
 
