@@ -19,4 +19,5 @@ for (const page of files.filter((file) => file.endsWith("index.html") && file !=
     throw new Error(`Page omitted the design bridge: ${page}`);
   }
 }
+for (const file of ["dist/aporia/index.html", "dist/aporia/aporia.css", "dist/aporia/aporia.js"]) if (!existsSync(file)) throw new Error(`Missing Aporia asset: ${file}`);
 console.log(`Verified ${files.length} essential homepage, lessons, labs, game and asset files.`);
