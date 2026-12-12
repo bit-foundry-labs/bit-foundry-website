@@ -271,6 +271,7 @@ export default function App() {
           {[
             ["Home", "#top"],
             ["About", "#about"],
+            ["Philosophy", "#philosophy"],
             ["Labs", "/labs/"],
             ["Networking", "/learn/networking/"],
             ["Fortran", "/learn/fortran/"],
@@ -337,6 +338,22 @@ export default function App() {
             <span>Explore interactive labs</span>
             <Arrow />
           </a>
+        </section>
+
+        <section className="philosophy-section" id="philosophy" aria-labelledby="philosophy-title">
+          <header className="philosophy-heading">
+            <h2 id="philosophy-title">Intelligence guided by wisdom</h2>
+            <p>Technological progress matters when it improves our ability to live well together. We want to build tools that deepen understanding, protect human agency and respect the living world.</p>
+          </header>
+          <dl className="philosophy-principles">
+            <div><dt>Scientific inquiry</dt><dd>Follow evidence, question assumptions and remain willing to revise what we believe. The Unsolved Atlas is a proposed initiative to explore open research questions and connect knowledge across disciplines.</dd></div>
+            <div><dt>Indigenous knowledge</dt><dd>Respect distinct, living knowledge traditions and their cultural context. Support preservation only with community consent, attribution, control over access and reciprocal benefit.</dd></div>
+            <div><dt>Mindfulness and compassion</dt><dd>Make room for meditation, reflection and attentive living. Practice humility, empathy, non-harm and responsibility toward others in the choices we make and the systems we design.</dd></div>
+            <div><dt>Human agency</dt><dd>Use artificial intelligence to support learning, creativity and independent judgment. Protect privacy, make uncertainty visible and keep consequential decisions accountable to people.</dd></div>
+            <div><dt>Mindful computing</dt><dd>Use AI when it adds meaningful value. Favor simpler software or smaller models when sufficient, avoid unnecessary generation and computation, and consider the energy and material costs of our tools.</dd></div>
+            <div><dt>Environmental stewardship</dt><dd>Work toward environmentally conscious computing and data centers by considering electricity sources, carbon emissions, local water stress, cooling efficiency and hardware longevity. Seek transparent measurements and lower-impact infrastructure rather than assuming that digital services are immaterial.</dd></div>
+          </dl>
+          <p className="philosophy-note">These are commitments guiding our future work, not claims of environmental performance or existing community partnerships.</p>
         </section>
 
         <section className="artifact-scroll" data-scroll-scene>
@@ -511,6 +528,7 @@ export default function App() {
           <section>
             <h2>Studio</h2>
             <a href="#about">About Bit Foundry</a>
+            <a href="#philosophy">Our philosophy</a>
             <a href="https://github.com/bit-foundry-labs" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
           </section>
         </nav>
