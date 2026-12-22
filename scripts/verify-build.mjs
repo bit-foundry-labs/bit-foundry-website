@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 
 const files = [
+  "dist/headings.css", "dist/fonts/embers-neo-medium.woff",
   "dist/index.html", "dist/legacy-theme.css", "dist/assets/retro-computer-front.webp",
   "dist/assets/forge-hall-desktop.webp", "dist/assets/forge-hall-mobile.webp",
   "dist/learn/networking/index.html", "dist/learn/networking/course-reader.js",
@@ -13,6 +14,7 @@ const files = [
 ];
 for (const file of files) if (!existsSync(file)) throw new Error(`Missing site asset: ${file}`);
 const home = readFileSync("dist/index.html", "utf8");
+if (!home.includes("headings.css")) throw new Error("Missing homepage heading styles");
 if (!home.includes("Bit Foundry Labs")) throw new Error("Homepage not built");
 for (const page of files.filter((file) => file.endsWith("index.html") && file !== "dist/index.html")) {
   if (!readFileSync(page, "utf8").includes("legacy-theme.css")) {

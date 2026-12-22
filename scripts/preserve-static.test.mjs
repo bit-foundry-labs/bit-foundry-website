@@ -20,6 +20,9 @@ test("copies every original route, keeps its code, and adds its theme bridge", (
   for (const name of pages) {
     const content = readFileSync(join(dir, "dist", name), "utf8");
     assert.match(content, /<script src="game.js"><\/script>/);
+    assert.equal(content.match(/headings\.css/g)?.length, 1);
+    const prefix = "../".repeat(name.split("/").length - 1);
+    assert.ok(content.includes(`href="${prefix}headings.css"`));
     if (name === "forgeloop/index.html") {
       assert.doesNotMatch(content, /legacy-theme\.css/);
     } else {

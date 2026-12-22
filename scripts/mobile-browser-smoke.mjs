@@ -12,7 +12,7 @@ import { once } from "node:events";
 
 const root = resolve("dist");
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".svg": "image/svg+xml" };
+const types = { ".woff": "font/woff", ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".svg": "image/svg+xml" };
 const server = createServer(async (request, response) => {
   try {
     const requested = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
@@ -88,6 +88,10 @@ const probe = "(" + (async function () {
   const page = document.getElementById("reader-page");
   const title = page.querySelector("h2");
   const intro = page.querySelector(".reader-intro");
+  const faces = await document.fonts.load('500 24px "Embers Neo"');
+  if (!faces.length || !getComputedStyle(title).fontFamily.startsWith('"Embers Neo"')) {
+    throw new Error("Dynamic lesson heading did not load Embers Neo");
+  }
   const titleBox = title?.getBoundingClientRect();
   const introBox = intro?.getBoundingClientRect();
   const mobile = innerWidth <= 640;
@@ -254,6 +258,10 @@ try {
         const labs=document.querySelector("#labs");
         const archive=document.querySelector(".archive-section");
         const navRect=nav.getBoundingClientRect();
+        const faces = await document.fonts.load('500 24px "Embers Neo"');
+        const headings = document.querySelectorAll("h1,h2,h3,h4,h5,h6,.research-grid dt,.menu-link-label,.footer-mark");
+        const usesEmbers = faces.length > 0 && [...headings].every(node =>
+          getComputedStyle(node).fontFamily.startsWith('"Embers Neo"'));
         const archiveTitle=archive.querySelector("h2");
         const before=button.getAttribute("aria-expanded");
         button.click();
@@ -271,7 +279,7 @@ try {
         await new Promise(done=>setTimeout(done,75));
         const escapeRestoresFocus=document.activeElement===button && button.getAttribute("aria-expanded")==="false";
         return {
-          before,expanded,menuVisible,links,hubPath,footerHubPath,aboutHubPath,escapeRestoresFocus,
+          usesEmbers, before,expanded,menuVisible,links,hubPath,footerHubPath,aboutHubPath,escapeRestoresFocus,
           buttonLabel:button.textContent.trim(),
           navWidth:navRect.width,
           navRight:navRect.right,
@@ -286,6 +294,7 @@ try {
     });
     if(editorial.exceptionDetails) throw new Error("Editorial controls: "+editorial.exceptionDetails.text);
     const ui=editorial.result?.value;
+    assert.equal(ui.usesEmbers,true,"Homepage headings should use Embers Neo Medium");
     assert.equal(ui.before,"false");
     assert.equal(ui.expanded,"true");
     assert.equal(ui.menuVisible,"visible");
