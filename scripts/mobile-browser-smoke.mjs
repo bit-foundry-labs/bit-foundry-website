@@ -182,17 +182,17 @@ try {
       const hero = document.querySelector(".forge-scene");
       if (!hero) throw new Error("Foundry scene did not mount");
       const art = hero.querySelector(".forge-art");
-      const image = art?.querySelector(".forge-art__image");
+      const image = hero.querySelector("h1 img");
       for (let i = 0; i < 80 && image && !image.complete; i += 1) await pause(55);
-      const reflection = art?.querySelector(".forge-art__reflection");
+      const core = art?.querySelector(".processor-core");
       const h1 = hero.querySelector("h1");
-      const words = Array.from(h1.querySelectorAll(".split-text")).map((node) => node.getBoundingClientRect());
+      const words = Array.from(h1.querySelectorAll("img")).map((node) => node.getBoundingClientRect());
       const section = hero.querySelector(".hero-copy");
 
       return {
-        heading: Array.from(h1.querySelectorAll(".split-text")).map((node) => node.getAttribute("aria-label")).join(" "),
+        heading: image?.alt,
         artworkPresent: !!image && image.complete && image.naturalWidth > 0 && art.getAttribute("aria-hidden") === "true",
-        reflectionAnimated: !!reflection && getComputedStyle(reflection).animationName.includes("casting-reflection"),
+        coreAnimation: core && getComputedStyle(core).animationName,
         lettersFit: words.every((box) => box.left >= -2 && box.right <= innerWidth + 2),
         titleVisible: getComputedStyle(section).display !== "none",
         castings: Array.from(document.querySelectorAll(".forge-casting")).map((casting) => {
@@ -215,9 +215,9 @@ try {
         (forgeEvaluated.exceptionDetails.exception?.description || forgeEvaluated.exceptionDetails.text));
     }
     const forge = forgeEvaluated.result?.value;
-    assert.ok(forge?.heading.includes("Welcome to") && forge.heading.includes("the Foundry."));
-    assert.equal(forge.artworkPresent, true, "Decorative forge artwork must render");
-    assert.equal(forge.reflectionAnimated, true, "Forge reflection should animate");
+    assert.equal(forge?.heading, "Bit Foundry Labs");
+    assert.equal(forge.artworkPresent, true, "Embers wordmark must render");
+    assert.equal(forge.coreAnimation, "core-pulse", "Processor should pulse on entry");
     assert.equal(forge.lettersFit, true, "Hero lettering should fit the phone and desktop viewport");
     assert.equal(forge.titleVisible, true);
     assert.equal(forge.castings.length, 0, "Decorative forge-tool motifs should not render on the homepage");
