@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typography · Embers Neo | Bit Foundry Labs</title>
+  <meta name="description" content="Explore the Bit Foundry Labs type collection. Compare Embers Neo display lettering and its monospaced companion in four weights.">
+  <link rel="stylesheet" href="type.css">
+  <script defer src="type.js"></script>
+</head>
+<body>
+  <header id="top">
+    <a class="brand" href="/"><i aria-hidden="true"></i>Bit Foundry Labs</a>
+    <nav aria-label="Typography">
+      <a href="#collection">Collection</a>
+      <a href="#specimen">Specimen</a>
+      <a href="#details">Details</a>
+    </nav>
+  </header>
+  <main>
+    <section id="collection" aria-label="Typography collection">
+      <canvas aria-hidden="true"></canvas>
+      <div class="meta"><span>Typography</span><span>Collection 01</span></div>
+      <div class="art" aria-hidden="true"></div>
+      <h1 aria-label="Embers Neo">
+        <img width="1606" height="231" src="embers.webp" alt="Embers">
+        <span><img width="775" height="235" src="neo.webp" alt="Neo"></span>
+      </h1>
+      <p>Geometric display type and a monospaced companion for code.</p>
+      <a class="jump" href="#specimen">Explore the type <span aria-hidden="true">↓</span></a>
+      <div class="base"><span>Four weights</span><span>Preview &nbsp; 0.9.2</span></div>
+    </section>
+    <section id="specimen" class="panel">
+      <div class="meta"><span>Interactive specimen</span><button id="reset" type="button">Reset ↺</button></div>
+      <h2>Compare the cuts</h2>
+      <div class="controls">
+        <fieldset>
+          <legend>Style</legend>
+          <label><input type="radio" name="face" value="display" checked><span>Display</span></label>
+          <label><input type="radio" name="face" value="experimental"><span>Experimental</span></label>
+          <label><input type="radio" name="face" value="mono"><span>Mono</span></label>
+        </fieldset>
+        <label>Weight
+          <select id="weight">
+            <option>Light</option><option selected>Regular</option><option>Medium</option><option>Bold</option>
+          </select>
+        </label>
+        <label>Sample
+          <select id="sample">
+            <option>Orbital 07</option><option>Resonance</option><option>Magnetic</option>
+          </select>
+        </label>
+      </div>
+      <div class="stage">
+        <div class="viewport"><img style="transform:translateY(-8.333333%)" id="strip" src="display.webp" alt="Orbital 07 in Embers Neo Display Regular" width="1600" height="3264"></div>
+      </div>
+      <div class="caption"><p id="note" aria-live="polite">Display Regular. Look for the three floating strokes of E in Resonance.</p>
+        <button id="invert" type="button" aria-pressed="false">Light background</button>
+      </div>
+      <noscript>Enable JavaScript to switch samples and weights.</noscript>
+    </section>
+    <section id="details" class="panel">
+      <div class="meta">Family details</div>
+      <article><h2>Embers Neo</h2><p>The display family pairs rounded corners with diagonal cuts. Its optional Experimental set opens the S at the waist and separates the leg of the R. Compare both in <button data-view="experimental">Resonance ↑</button></p></article>
+      <article><h2>Embers Neo Mono</h2><p>Every supported character takes the same space. A slashed zero, a barred capital I and a hooked lowercase l help distinguish similar shapes. Inspect the zero in <button data-view="mono">Orbital 07 ↑</button></p></article>
+      <dl>
+        <div><dt>Weights</dt><dd>Light, Regular, Medium, Bold</dd></div>
+        <div><dt>Coverage</dt><dd>216 characters per face, including selected Latin accents</dd></div>
+        <div><dt>Formats</dt><dd>OTF, TTF, WOFF2</dd></div>
+        <div><dt>Availability</dt><dd>In development. Preview only.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer><a href="/">← Bit Foundry Labs</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

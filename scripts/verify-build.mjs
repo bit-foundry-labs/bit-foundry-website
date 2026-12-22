@@ -12,6 +12,9 @@ const files = [
   "dist/disks/oregon-trail/game.js", "dist/learn.js", "dist/styles.css"
 ];
 for (const file of files) if (!existsSync(file)) throw new Error(`Missing site asset: ${file}`);
+for (const asset of ["index.html", "type.js", "type.css", "embers.webp", "neo.webp", "display.webp", "experimental.webp", "mono.webp"]) {
+  if (!existsSync("dist/typography/" + asset)) throw new Error("Missing typography asset: " + asset);
+}
 const home = readFileSync("dist/index.html", "utf8");
 if (!home.includes("Bit Foundry Labs")) throw new Error("Homepage not built");
 for (const page of files.filter((file) => file.endsWith("index.html") && file !== "dist/index.html")) {

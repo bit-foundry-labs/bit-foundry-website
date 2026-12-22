@@ -279,6 +279,7 @@ export default function App() {
             ["Networking", "/learn/networking/"],
             ["Fortran", "/learn/fortran/"],
             ["Projects", "#products"],
+            ["Typography", "/typography/"],
             ["Archive", "#archive"],
           ].map(([label, href]) => (
             <a href={href} key={label} aria-label={label} onClick={() => setMenuOpen(false)}>
@@ -521,6 +522,7 @@ export default function App() {
             <h2>Explore</h2>
             <a href="/labs/">Interactive labs</a>
             <a href="/forgeloop/">ForgeLoop</a>
+            <a href="/typography/">Typography</a>
             <a href="#archive">Field archive</a>
           </section>
           <section>
