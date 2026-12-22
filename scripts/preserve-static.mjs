@@ -31,11 +31,13 @@ export const preserveLegacySite = (root, output) => {
   for (const page of pages) {
     const destination = join(output, page);
     if (!existsSync(destination)) throw new Error(`Missing preserved page: ${page}`);
-    if (page === "forgeloop/index.html") continue;
-    const cssPath = relative(dirname(page), "legacy-theme.css").replaceAll("\\", "/");
+    const styles = page === "forgeloop/index.html" ? ["headings.css"] : ["legacy-theme.css", "headings.css"];
     const source = readFileSync(destination, "utf8");
     if (!source.includes("</head>")) throw new Error(`Missing head in ${page}`);
-    const stylesheet = `<link rel="stylesheet" href="${cssPath}">`;
+    const stylesheet = styles.map(style => {
+      const href = relative(dirname(page), style).replaceAll("\\", "/");
+      return `<link rel="stylesheet" href="${href}">`;
+    }).join("\n  ");
     writeFileSync(destination, source.replace("</head>", `  ${stylesheet}\n</head>`));
   }
   return pages;

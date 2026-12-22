@@ -1,0 +1,44 @@
+/* Embers Neo 0.9.2 Medium, reduced web subset for Bit Foundry Labs. */
+@font-face {
+  font-family: "Embers Neo";
+  src: url("./fonts/embers-neo-medium.woff") format("woff");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Keep the display face consistent across independent course and archive themes.
+   Their local font shorthands still control sizing and layout. */
+:is(h1, h2, h3, h4, h5, h6, [role="heading"]),
+:is(h1, h2, h3, h4, h5, h6) :is(em, strong, .artifact-accent),
+.site :is(.intro-brand, .menu-link-label, .about-intro p, .about-intro em,
+  .philosophy-principles dt, .research-grid dt, .archive-list strong,
+  .xray-panel-readout strong, .molten-circuit__readout strong, .footer-mark),
+.chapter-card-title, .brand, .fact-card summary, .history-year {
+  font-family: "Embers Neo", system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.site :is(h2, .about-intro p, .footer-mark) { line-height: 1.12; }
+.site .archive-heading h2 { font-size: min(6.3vw, 104px); }
+.site .forge-heading h2 { font-size: min(8.3vw, 156px); }
+.site .footer-mark { font-size: min(7vw, 124px); }
+
+@media (max-width: 760px) {
+  .site .archive-heading h2 { font-size: min(11.6vw, 68px); }
+  .site .forge-heading h2 { font-size: min(14vw, 96px); }
+  .site .footer-mark { font-size: min(13vw, 80px); }
+  .site .about-intro p { font-size: min(9.5vw, 38px); }
+  .site .philosophy-principles dt { font-size: clamp(18px, 5.2vw, 24px); }
+}
+
+/* The wider Medium face needs room for “prompting” and “Networking”. */
+.shell .hero h1 { font-size: min(6.9vw, 105px); line-height: 1.05; }
+@media (max-width: 780px) {
+  .shell .hero h1 { font-size: min(14vw, 76px); }
+  body.learn-page .learn-hero h1 { font-size: min(13vw, 76px); line-height: 1.08; }
+  .site .menu-layer nav a > .menu-link-label { font-size: min(7vw, 42px); }
+}
