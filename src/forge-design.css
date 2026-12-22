@@ -789,16 +789,42 @@ footer {
   .molten-circuit__readout > strong { font-size:18px; }
 }
 
-/* Photographic foundry scene with restrained light movement. */
-.forge-art { position:absolute; inset:0; overflow:hidden; pointer-events:none; background:#080b0d; }
-.forge-art__image { width:100%; height:100%; object-fit:cover; object-position:65% center; display:block; }
-.forge-art__heat, .forge-art__reflection { position:absolute; inset:0; pointer-events:none; }
-.forge-art__heat { background:radial-gradient(ellipse 20% 30% at 66% 75%,rgba(255,105,0,.20),transparent 75%); mix-blend-mode:screen; animation:casting-heat 4s ease-in-out infinite alternate; }
-.forge-art__reflection { background:linear-gradient(108deg,transparent 63%,rgba(255,190,100,.10) 67%,transparent 72%); mix-blend-mode:screen; animation:casting-reflection 7s ease-in-out infinite alternate; }
-@keyframes casting-heat { from { opacity:.25; } to { opacity:.8; } }
-@keyframes casting-reflection { from { opacity:.1; transform:translateX(-2%); } to { opacity:.65; transform:translateX(2%); } }
-@media (max-width:760px) { .forge-art__image { object-position:66% center; } }
-@media (prefers-reduced-motion:reduce) { .forge-art__heat,.forge-art__reflection { animation:none; opacity:.25; } }
+/* Embers Neo Medium is rendered into the wordmark only. */
+.forge-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 76% 51%, #26313b, #080c10 58%);
+}
+.processor {
+  position: absolute;
+  width: min(86vw, 132svh);
+  left: 75%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.processor-core {
+  filter: drop-shadow(0 0 19px #ff5b00);
+  animation: core-pulse 3s ease-in-out 1.8s both;
+}
+@keyframes core-pulse {
+  50% { fill: #ffd48a; }
+}
+.forge-scene .hero-copy h1 { width: min(43vw, 690px); }
+.forge-scene .hero-copy h1 img { display: block; width: 100%; height: auto; }
+.forge-scene .hero-copy p { width: min(40vw, 42ch); }
+@media (max-width: 760px) {
+  .processor { width: min(150vw, 93svh); left: 50%; top: 26%; }
+  .forge-scene .hero-copy { width: 100%; justify-content: flex-end; padding: 0 7vw 12svh; }
+  .forge-scene .hero-copy h1 { width: min(84vw, 48svh); }
+  .forge-scene .hero-copy p { width: 100%; margin-top: 20px; }
+  .forge-scene .hero-tint { background: linear-gradient(transparent 32%, #080c10 59%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .processor-core { animation: none; }
+}
 
 .hero-copy .hero-labs-link { margin-top: 24px; }
 .arrow { flex: 0 0 20px; display: inline-block; vertical-align: middle; }

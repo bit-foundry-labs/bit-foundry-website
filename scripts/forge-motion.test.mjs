@@ -24,11 +24,11 @@ test("new brand copy, imagery, motion and reduced-motion rules are present",()=>
   const css=readFileSync("src/index.css","utf8");
   const design = readFileSync("src/forge-design.css", "utf8");
   assert.match(app, /className="forge-art" aria-hidden="true"/);
-  assert.match(app, /molten-foundry-hero\.webp/);
-  assert.match(app, /forge-art__reflection/);
-  assert.match(app, /<SplitText>Welcome to<\/SplitText>/);
-  assert.match(design, /@keyframes casting-reflection/);
-  assert.match(design, /@media \(prefers-reduced-motion:reduce\)/);
+  assert.match(app, /<Processor \/>/);
+  assert.match(app, /bit-foundry-labs\.webp.*alt="Bit Foundry Labs"/);
+  assert.doesNotMatch(app, /molten-foundry-hero/);
+  assert.match(design, /@keyframes core-pulse/);
+  assert.match(design, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.processor-core \{ animation: none/);
   assert.match(css, /\.hero-scroll \{ height: 160vh; \}/);
   assert.match(css, /\.hero-scroll \{ height: 135vh; \}/);
 });

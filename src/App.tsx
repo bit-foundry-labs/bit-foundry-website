@@ -1,3 +1,4 @@
+import { Processor } from "./components/Processor";
 import { useEffect, useRef, useState } from "react";
 import { DecodeText, LetterRoll } from "./components/KineticText";
 import { ResearchCommons } from "./components/ResearchCommons";
@@ -296,21 +297,14 @@ export default function App() {
         <section className="hero-scroll" id="top" data-scroll-scene>
           <div className="hero-sticky forge-scene">
             <div className="forge-art" aria-hidden="true">
-              <img className="forge-art__image" src="/assets/molten-foundry-hero.webp" alt="" fetchPriority="high" />
-              <div className="forge-art__heat" />
-              <div className="forge-art__reflection" />
+              <Processor />
             </div>
             <div className="hero-tint" aria-hidden="true" />
-            <div className="hero-grain" aria-hidden="true" />
             <div className="hero-copy">
               <h1>
-                <SplitText>Welcome to</SplitText>
-                <SplitText className="hero-accent">the Foundry.</SplitText>
+                <img src="/bit-foundry-labs.webp" width="2099" height="595" alt="Bit Foundry Labs" fetchPriority="high" />
               </h1>
-              <p>
-                Look beneath the surface.
-                <span> Beautiful tools and interactive lessons about the machinery inside computing.</span>
-              </p>
+              <p>We build systems software, developer tools, and interactive labs that show how computers work.</p>
               <a className="soft-button hero-labs-link" href="/labs/"><span>Explore interactive labs</span><Arrow /></a>
             </div>
             <a className="scroll-cue" href="#about" aria-label="Scroll to discover Bit Foundry">
